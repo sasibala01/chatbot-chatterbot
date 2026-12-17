@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SasiBot Chat</title>
+<style>
+body{font-family:Arial;background:#f4f4f4;text-align:center}
+#box{width:400px;margin:50px auto;background:white;padding:20px;border-radius:10px}
+#chat{height:300px;overflow-y:auto;text-align:left;border:1px solid #ddd;padding:10px}
+input{width:70%;padding:10px} button{padding:10px}
+</style>
+</head>
+<body>
+<div id="box">
+<h2>SasiBot 🤖</h2>
+<div id="chat"></div><br>
+<input id="msg" placeholder="Type message...">
+<button onclick="send()">Send</button>
+</div>
+<script>
+function send(){
+let m=document.getElementById('msg').value;
+document.getElementById('chat').innerHTML += "<p><b>You:</b> "+m+"</p>";
+fetch('/get/?msg='+m).then(r=>r.json()).then(d=>{
+document.getElementById('chat').innerHTML += "<p><b>Bot:</b> "+d.reply+"</p>";
+});
+document.getElementById('msg').value='';
+}
+</script>
+</body>
+</html>
